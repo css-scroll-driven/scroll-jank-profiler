@@ -1,0 +1,39 @@
+{
+  "name": "scroll-jank-profiler",
+  "version": "0.1.0",
+  "description": "Profile scroll-animation performance in headless Chrome and fail CI when a scroll budget is violated.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "css-scroll-driven",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "scroll-jank-profiler": "./bin/scroll-jank-profiler.mjs"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "scroll-budget.example.json"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "demo:serve": "python3 -m http.server 8000 --directory demo"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  },
+  "keywords": [
+    "scroll",
+    "performance",
+    "jank",
+    "scroll-driven-animations",
+    "profiling",
+    "cdp",
+    "puppeteer-core"
+  ]
+}

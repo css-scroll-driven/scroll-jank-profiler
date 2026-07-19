@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janky scroll animations — scroll-jank-profiler demo</title>
+<style>
+  /*
+    Everything on this page is deliberately wrong. It exists so the profiler
+    has something to find. See optimised.html for the same effects done right.
+  */
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, sans-serif; background: #101216; color: #e8eaed; }
+  header { padding: 4rem 2rem; text-align: center; }
+  h1 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 4vw, 2.6rem); }
+  p.lede { color: #9aa2ad; max-width: 40rem; margin: 0 auto; }
+  section { min-height: 100vh; padding: 4rem 2rem; border-top: 1px solid #23262d; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+
+  /* Hazard 1: a scroll-driven animation on layout-triggering properties. */
+  @keyframes grow-box {
+    from { width: 120px; height: 120px; margin-left: 0; box-shadow: 0 0 0 rgba(0,0,0,.4); }
+    to   { width: 320px; height: 320px; margin-left: 120px; box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+  }
+  .grower {
+    animation: grow-box linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 60%;
+    background: linear-gradient(135deg, #f2707f, #e0b341);
+    border-radius: 18px;
+  }
+
+  /* Hazard 2: animating `top` instead of `transform`. */
+  @keyframes slide-top {
+    from { top: 0; left: 0; }
+    to   { top: 240px; left: 60px; }
+  }
+  .slider {
+    position: relative;
+    width: 140px; height: 140px;
+    background: #7aa2f7;
+    border-radius: 12px;
+    animation: slide-top linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  /* Hazard 3: repainting a background on every frame. */
+  @keyframes pan-bg {
+    from { background-position: 0 0; }
+    to   { background-position: 0 -1200px; }
+  }
+  .panner {
+    height: 300px;
+    background-image: repeating-linear-gradient(45deg, #2a2e35 0 20px, #1a1d22 20px 40px);
+    animation: pan-bg linear both;
+    animation-timeline: view();
+  }
+
+  /* Hazard 4: layer explosion — every tile is force-promoted for no reason. */
+  .tile {
+    height: 120px;
+    border-radius: 10px;
+    background: #1c1f25;
+    will-change: transform, opacity, filter, box-shadow;
+    filter: blur(0.2px);
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Janky scroll animations</h1>
+  <p class="lede">A deliberately bad page: layout-animating keyframes, a scroll listener that
+    forces synchronous layout, long tasks on every frame, and a hundred needlessly promoted layers.</p>
+</header>
+
+<section>
+  <h2>Growing box (animates width, height, margin, box-shadow)</h2>
+  <div class="grower"></div>
+</section>
+
+<section>
+  <h2>Sliding box (animates top and left)</h2>
+  <div class="slider"></div>
+</section>
+
+<section>
+  <h2>Panning background (animates background-position)</h2>
+  <div class="panner"></div>
+</section>
+
+<section>
+  <h2>Layer explosion</h2>
+  <div class="grid" id="tiles"></div>
+</section>
+
+<section>
+  <h2>End of the page</h2>
+  <p>Profile this page and compare it against <a href="optimised.html">optimised.html</a>.</p>
+</section>
+
+<script>
+  // 120 pointlessly promoted layers.
+  const tiles = document.getElementById('tiles');
+  for (let i = 0; i < 120; i += 1) {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tiles.append(tile);
+  }
+
+  // Hazard 5: a non-passive scroll handler that reads geometry after writing to
+  // the DOM — a textbook forced synchronous layout, once per scroll event.
+  const readWrite = document.querySelectorAll('.tile');
+  window.addEventListener('scroll', () => {
+    for (let i = 0; i < readWrite.length; i += 1) {
+      const el = readWrite[i];
+      el.style.paddingTop = `${(window.scrollY % 7)}px`;
+      // Reading offsetHeight right after a style write forces layout.
+      el.dataset.h = String(el.offsetHeight);
+    }
+  });
+
+  // Hazard 6: a long task on a timer, guaranteeing dropped frames mid-scroll.
+  setInterval(() => {
+    const until = performance.now() + 90;
+    let sink = 0;
+    while (performance.now() < until) sink += Math.sqrt(sink + 1);
+    document.title = `Janky demo ${sink > 0 ? '' : ''}`;
+  }, 500);
+</script>
+</body>
+</html>

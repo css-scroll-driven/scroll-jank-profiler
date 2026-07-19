@@ -1,0 +1,56 @@
+[
+  {
+    "name": "grow-box",
+    "selector": "div.grower",
+    "properties": ["width", "height", "margin-left", "box-shadow"],
+    "timeline": "view()",
+    "scrollDriven": true,
+    "compositorAccelerated": false,
+    "source": "css"
+  },
+  {
+    "name": "slide-top",
+    "selector": "div.slider",
+    "properties": ["top", "left"],
+    "timeline": "scroll(root block)",
+    "scrollDriven": true,
+    "compositorAccelerated": false,
+    "source": "css"
+  },
+  {
+    "name": "pan-bg",
+    "selector": "div.panner",
+    "properties": ["background-position"],
+    "timeline": "view()",
+    "scrollDriven": true,
+    "compositorAccelerated": false,
+    "source": "css"
+  },
+  {
+    "name": "fade-in",
+    "selector": "div.grower::after",
+    "properties": ["opacity"],
+    "timeline": "view()",
+    "scrollDriven": true,
+    "compositorAccelerated": true,
+    "source": "css"
+  },
+  {
+    "name": "slide-transform",
+    "selector": "div.slider",
+    "properties": ["transform"],
+    "timeline": "scroll(root block)",
+    "scrollDriven": true,
+    "compositorAccelerated": true,
+    "source": "css"
+  },
+  {
+    "name": "blur-in",
+    "selector": "header.hero",
+    "properties": ["filter", "opacity"],
+    "timeline": "DocumentTimeline",
+    "scrollDriven": false,
+    "compositorAccelerated": false,
+    "source": "web-animations"
+  }
+]

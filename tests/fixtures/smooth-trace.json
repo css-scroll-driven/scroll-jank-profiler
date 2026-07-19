@@ -1,0 +1,19 @@
+[
+  { "ph": "M", "name": "thread_name", "pid": 1, "tid": 1, "ts": 0, "args": { "name": "CrRendererMain" } },
+  { "ph": "M", "name": "thread_name", "pid": 1, "tid": 2, "ts": 0, "args": { "name": "Compositor" } },
+
+  { "ph": "b", "name": "PipelineReporter", "pid": 1, "tid": 2, "ts": 0, "id2": { "local": "0x1" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "pid": 1, "tid": 2, "ts": 8000, "id2": { "local": "0x1" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "pid": 1, "tid": 2, "ts": 16000, "id2": { "local": "0x2" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "pid": 1, "tid": 2, "ts": 24000, "id2": { "local": "0x2" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "pid": 1, "tid": 2, "ts": 32000, "id2": { "local": "0x3" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "pid": 1, "tid": 2, "ts": 40000, "id2": { "local": "0x3" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "pid": 1, "tid": 2, "ts": 48000, "id2": { "local": "0x4" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "pid": 1, "tid": 2, "ts": 56000, "id2": { "local": "0x4" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "X", "name": "RunTask", "cat": "devtools.timeline", "pid": 1, "tid": 1, "ts": 10000, "dur": 4000, "args": {} },
+  { "ph": "X", "name": "UpdateLayoutTree", "cat": "devtools.timeline", "pid": 1, "tid": 1, "ts": 11000, "dur": 1200, "args": { "elementCount": 12 } }
+]

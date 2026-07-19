@@ -1,0 +1,48 @@
+[
+  { "ph": "M", "name": "process_name", "pid": 1, "tid": 0, "ts": 0, "args": { "name": "Renderer" } },
+  { "ph": "M", "name": "thread_name", "pid": 1, "tid": 1, "ts": 0, "args": { "name": "CrRendererMain" } },
+  { "ph": "M", "name": "thread_name", "pid": 1, "tid": 2, "ts": 0, "args": { "name": "Compositor" } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 0, "id2": { "local": "0x1" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 10000, "id2": { "local": "0x1" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 16000, "id2": { "local": "0x2" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 26000, "id2": { "local": "0x2" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 32000, "id2": { "local": "0x3" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 42000, "id2": { "local": "0x3" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 48000, "id2": { "local": "0x4" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 58000, "id2": { "local": "0x4" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 64000, "id2": { "local": "0x5" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 74000, "id2": { "local": "0x5" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 80000, "id2": { "local": "0x6" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 120000, "id2": { "local": "0x6" }, "args": { "data": { "state": "STATE_DROPPED" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 96000, "id2": { "local": "0x7" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 126000, "id2": { "local": "0x7" }, "args": { "data": { "state": "STATE_PRESENTED_PARTIAL_UPDATE" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 112000, "id2": { "local": "0x8" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 122000, "id2": { "local": "0x8" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 128000, "id2": { "local": "0x9" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 138000, "id2": { "local": "0x9" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "b", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 144000, "id2": { "local": "0xa" }, "args": {} },
+  { "ph": "e", "name": "PipelineReporter", "cat": "pipeline", "pid": 1, "tid": 2, "ts": 154000, "id2": { "local": "0xa" }, "args": { "data": { "state": "STATE_PRESENTED_ALL" } } },
+
+  { "ph": "X", "name": "ProxyImpl::ScheduledActionDraw", "cat": "cc", "pid": 1, "tid": 2, "ts": 1000, "dur": 2000, "args": {} },
+  { "ph": "X", "name": "ProxyImpl::ScheduledActionDraw", "cat": "cc", "pid": 1, "tid": 2, "ts": 20000, "dur": 3000, "args": {} },
+
+  { "ph": "X", "name": "RunTask", "cat": "devtools.timeline", "pid": 1, "tid": 1, "ts": 20000, "dur": 90000, "args": {} },
+  { "ph": "X", "name": "FunctionCall", "cat": "devtools.timeline", "pid": 1, "tid": 1, "ts": 22000, "dur": 85000,
+    "args": { "data": { "url": "http://localhost:8000/app.js", "functionName": "onScroll", "lineNumber": 42 } } },
+  { "ph": "X", "name": "UpdateLayoutTree", "cat": "devtools.timeline", "pid": 1, "tid": 1, "ts": 26000, "dur": 5000, "args": { "elementCount": 120 } },
+  { "ph": "X", "name": "Layout", "cat": "devtools.timeline", "pid": 1, "tid": 1, "ts": 32000, "dur": 12000,
+    "args": { "beginData": { "dirtyObjects": 118, "totalObjects": 340 } } },
+
+  { "ph": "X", "name": "RunTask", "cat": "devtools.timeline", "pid": 1, "tid": 1, "ts": 200000, "dur": 20000, "args": {} },
+  { "ph": "X", "name": "UpdateLayoutTree", "cat": "devtools.timeline", "pid": 1, "tid": 1, "ts": 300000, "dur": 3000, "args": { "elementCount": 40 } }
+]
